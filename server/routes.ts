@@ -54,7 +54,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         sortOrder: req.query.sortOrder as "asc" | "desc",
       };
 
-      const result = await storage.getBuyers(params);
+      const result = await storage.getBuyers(params, req.user.id);
       res.json(result);
     } catch (error) {
       console.error("Error fetching buyers:", error);

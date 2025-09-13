@@ -12,8 +12,11 @@ import HomePage from "@/pages/home-page";
 function Router() {
   return (
     <Switch>
-      <ProtectedRoute path="/" component={HomePage} />
       <Route path="/auth" component={AuthPage} />
+      <ProtectedRoute path="/" component={HomePage} />
+      <ProtectedRoute path="/buyers/new" component={HomePage} />
+      <ProtectedRoute path="/buyers/:id" component={HomePage} />
+      <ProtectedRoute path="/import" component={HomePage} />
       <Route component={NotFound} />
     </Switch>
   );

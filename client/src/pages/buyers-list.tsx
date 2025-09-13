@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { Plus, FileDown, Upload, Search, Loader2 } from "lucide-react";
+import { Plus, FileDown, Upload, Search, Loader2, Users } from "lucide-react";
 import LeadTable from "@/components/leads/lead-table";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { BuyerSearchParams } from "@shared/schema";
@@ -106,12 +106,12 @@ export default function BuyersListPage() {
             </div>
           </div>
           
-          <Select value={searchParams.city || ""} onValueChange={(value) => updateSearchParams({ city: value || "" })}>
+          <Select value={searchParams.city || "all"} onValueChange={(value) => updateSearchParams({ city: value === "all" ? "" : value })}>
             <SelectTrigger data-testid="select-city">
               <SelectValue placeholder="All Cities" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Cities</SelectItem>
+              <SelectItem value="all">All Cities</SelectItem>
               <SelectItem value="Chandigarh">Chandigarh</SelectItem>
               <SelectItem value="Mohali">Mohali</SelectItem>
               <SelectItem value="Zirakpur">Zirakpur</SelectItem>
@@ -120,12 +120,12 @@ export default function BuyersListPage() {
             </SelectContent>
           </Select>
 
-          <Select value={searchParams.propertyType || ""} onValueChange={(value) => updateSearchParams({ propertyType: value || "" })}>
+          <Select value={searchParams.propertyType || "all"} onValueChange={(value) => updateSearchParams({ propertyType: value === "all" ? "" : value })}>
             <SelectTrigger data-testid="select-property-type">
               <SelectValue placeholder="All Property Types" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Property Types</SelectItem>
+              <SelectItem value="all">All Property Types</SelectItem>
               <SelectItem value="Apartment">Apartment</SelectItem>
               <SelectItem value="Villa">Villa</SelectItem>
               <SelectItem value="Plot">Plot</SelectItem>
@@ -134,12 +134,12 @@ export default function BuyersListPage() {
             </SelectContent>
           </Select>
 
-          <Select value={searchParams.status || ""} onValueChange={(value) => updateSearchParams({ status: value || "" })}>
+          <Select value={searchParams.status || "all"} onValueChange={(value) => updateSearchParams({ status: value === "all" ? "" : value })}>
             <SelectTrigger data-testid="select-status">
               <SelectValue placeholder="All Statuses" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Statuses</SelectItem>
+              <SelectItem value="all">All Statuses</SelectItem>
               <SelectItem value="New">New</SelectItem>
               <SelectItem value="Qualified">Qualified</SelectItem>
               <SelectItem value="Contacted">Contacted</SelectItem>
@@ -150,12 +150,12 @@ export default function BuyersListPage() {
             </SelectContent>
           </Select>
 
-          <Select value={searchParams.timeline || ""} onValueChange={(value) => updateSearchParams({ timeline: value || "" })}>
+          <Select value={searchParams.timeline || "all"} onValueChange={(value) => updateSearchParams({ timeline: value === "all" ? "" : value })}>
             <SelectTrigger data-testid="select-timeline">
               <SelectValue placeholder="All Timelines" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Timelines</SelectItem>
+              <SelectItem value="all">All Timelines</SelectItem>
               <SelectItem value="0-3m">0-3 months</SelectItem>
               <SelectItem value="3-6m">3-6 months</SelectItem>
               <SelectItem value=">6m">&gt;6 months</SelectItem>
